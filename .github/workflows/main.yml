@@ -12,9 +12,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: '8.9'
-      - run: unzip -o '*.zip' -d projeto
-            - run: gradle -p projeto/JARVIS_Android assembleDebug
+      - run: |
+          unzip -o '*.zip' -d projeto
+          cd "$(dirname "$(find projeto -name settings.gradle.kts | head -1)")"
+          gradle assembleDebug
       - uses: actions/upload-artifact@v6
         with:
           name: jarvis-apk
-         path: projeto/JARVIS_Android/app/build/outputs/apk/debug/app-debug.apk
+          path: projeto/**/app-debug.apk
