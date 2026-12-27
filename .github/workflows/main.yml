@@ -13,8 +13,8 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: unzip -o '*.zip' -d projeto
-      - run: gradle -p projeto assembleDebug
+            - run: gradle -p projeto/JARVIS_Android assembleDebug
       - uses: actions/upload-artifact@v6
         with:
           name: jarvis-apk
-          path: projeto/app/build/outputs/apk/debug/app-debug.apk
+         path: projeto/JARVIS_Android/app/build/outputs/apk/debug/app-debug.apk
